@@ -1,7 +1,7 @@
 .indexx {
     width: 100%;
     flex-direction: column;
-    gap: 0px;
+    gap: 5px;
 }
 
 /* ----------------------------------one tab ------------- */
@@ -45,6 +45,10 @@
 .oneTab:active>.inTab {
     scale: .85;
 
+}
+
+.oneTab>.rightNow{
+    background:linear-gradient(90deg,rgba(0, 47, 255, 0.046),rgba(75, 0, 251, 0.03))
 }
 
 .oneTab>.inTab>.tabIcon {

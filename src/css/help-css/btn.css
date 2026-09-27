@@ -41,6 +41,14 @@
     border:none;
 }
 
+.loadz{
+    padding: 10px;
+}
+
+.loadz:hover > svg{
+     fill: rgb(81, 81, 81) !important;
+}
+
 @keyframes loadSpin {
     0% {
         transform: scale(0.7) rotate(0deg);

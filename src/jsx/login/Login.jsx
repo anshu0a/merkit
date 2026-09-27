@@ -88,7 +88,7 @@ export default function Login() {
         } catch (error) {
             const result = error.response?.data;
             console.log("Login failed:", result);
-            setError((pre) => ({ ...pre, msg: result?.message || `Invalid ${login.username === "" ? "email" : "username"} or password` }));
+            setError((pre) => ({ ...pre, msg: result?.message || `Server side error` }));
         } finally {
             setError((pre) => ({ ...pre, loading: false }));
         }
@@ -97,7 +97,7 @@ export default function Login() {
     return (
         <>
             <div className="login wd isFlex">
-                <p className="error">&nbsp;{error.msg}&nbsp;</p>
+               {error.msg &&  <p className="error wd ">&nbsp;{error.msg}&nbsp;</p>}
                 <div className="prt1 wd isFlex">
                     {feature.loginUser ?
                         <div className="inpdiv wd input-group">

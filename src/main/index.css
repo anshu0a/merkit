@@ -47,10 +47,8 @@ br {
 }
 
 .clk:active {
-
   scale: .9;
   opacity: .75;
-
 }
 
 .clk2 {

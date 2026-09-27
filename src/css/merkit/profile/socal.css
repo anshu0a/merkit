@@ -1,0 +1,265 @@
+.mainProfile>.aboutt>.prt2>.socal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 10px 0;
+
+}
+
+.mainProfile>.aboutt>.prt2>.socal>.prt {
+    position: relative;
+    border-radius: 50%;
+    width: 30px;
+    aspect-ratio: 1/1;
+    font-weight: 500;
+}
+
+.mainProfile>.aboutt>.prt2>.socal>.prt>p {
+    z-index: 2;
+    display: none;
+    background-color: rgb(29, 29, 29);
+    color: white;
+    top: -25px;
+    font-size: 9px;
+    scale: 1;
+    left: 10px;
+    position: absolute;
+    padding: 7px 10px 5px 10px;
+    border-radius: 10px;
+    text-overflow: clip;
+    animation: openn .3s ease-in-out;
+}
+
+@keyframes openn {
+    0% {
+        scale: 0;
+    }
+
+    100% {
+        scale: 1;
+    }
+
+}
+
+.mainProfile>.aboutt>.prt2>.socal>.prt:hover>p {
+    display: flex;
+}
+
+.mainProfile>.aboutt>.prt2>.socal>.prt:hover {
+    scale: 1.4;
+}
+
+.mainProfile>.aboutt>.prt2>.socal>.prtAdd {
+    width: 25px;
+    background-color: rgb(181, 210, 255);
+}
+
+.mainProfile>.aboutt>.prt2>.socal>.prtAdd:hover {
+    scale: 1.2
+}
+
+/* ------------- pop links ----------- */
+
+.mainProfile>.aboutt>.prt2>.opo {
+    cursor: pointer;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    padding: 20px;
+    background: rgba(10, 15, 25, 0.284);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu {
+    cursor: default;
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.22),
+        0 5px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: accountPopup .25s ease;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.tux {
+    gap: 3px;
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.tux>.addLink {
+    background-color: green;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 5px;
+
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.tux>h3 {
+    margin: 0;
+    color: #222;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -.3px;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.tux>h3::after {
+    content: "Connect your social profiles and let people find you around the web.";
+    display: block;
+    margin-top: 6px;
+    color: #8b8b8b;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.tux>h3>div{
+    background-color: rgb(237, 237, 237);
+    border-radius: 50%;
+    margin-right: 10px;
+    display: inline-flex;
+    width:25px;
+    aspect-ratio: 1/1;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt {
+    justify-content: flex-start;
+    padding: 10px 5px 10px 0;
+    width: 100%;
+    margin-top: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 400px;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.empt {
+    flex-direction: column;
+    font-weight: 500;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.empt>img {
+    width: 60%;
+
+}
+
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt::-webkit-scrollbar {
+    width: 5px;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt::-webkit-scrollbar-thumb {
+    background: #d0d0d0;
+    border-radius: 20px;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.onePrt {
+    flex-direction: row;
+    justify-content: space-between;
+
+    padding: 8px 5px 8px 10px;
+    border-radius: 5px;
+}
+
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.onePrt:hover {
+    background-color: rgb(225, 237, 255);
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.onePrt>.prt {
+    width: calc(100% - 35px);
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.onePrt>.prt>p {
+    width: calc(100% - 20px);
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.onePrt>.optx {
+    padding: 9px;
+    width: 30px;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background-color: rgb(222, 220, 220);
+    border-radius: 50%;
+}
+
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.onePrt>.remv {
+    background-color: rgb(255, 226, 226);
+}
+
+/* -----------------------------link form ----------------------- */
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>select,
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>input {
+    border: none;
+    border-bottom: 1px solid rgb(187, 187, 187);
+    outline: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px 10px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.btndivv{
+    gap:1%;
+    padding: 20px 0;
+
+}
+
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.btndivv>.bx{
+  
+    color: white;
+    padding: 7px 14%;
+    background-color: rgb(57, 18, 0);
+    border-radius: 10px;
+}
+.mainProfile>.aboutt>.prt2>.opo>.boxu>.mnPrt>.btndivv>.bx2{
+      background-color: rgb(0, 59, 8);
+}
+
+/* --------------------------------------------------- */
+@keyframes accountPopup {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .mainProfile>.aboutt>.prt2>.opo {
+        padding: 10px;
+    }
+
+    .mainProfile>.aboutt>.prt2>.opo>.boxu {
+        padding: 18px;
+        border-radius: 16px;
+        max-height: 90vh;
+    }
+
+    .mainProfile>.aboutt>.prt2>.opo>.boxu>.tux>h3 {
+        font-size: 19px;
+    }
+}

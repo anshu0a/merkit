@@ -10,7 +10,7 @@ export default function MainExplore() {
     return (
         <div className="mainExplore isFlex wd">
             <div className="navDiv isFlex wd">
-                <NavDiv name="Finder" />
+                <NavDiv name="Search" />
                 <NavDiv name="Map" />
                 <NavDiv name="Timeline" />
             </div>

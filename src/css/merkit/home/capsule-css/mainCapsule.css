@@ -8,8 +8,27 @@
 
 .allCapsule {
     flex-direction: column;
-    gap: 5px;
+    gap: 10px;
     max-width: 1120px;
+
+}
+
+.allCapsule>.imgBox {
+    margin-top: 20vh;
+    text-align: center;
+    flex-direction: column;
+}
+
+.allCapsule>.imgBox>img {
+    width: 90%;
+    max-width: 400px;
+
+
+}
+
+.allCapsule>.imgBox>p {
+    font-weight: 500;
+    font-size: 24px;
 }
 
 /* ------------------------ one capsule ---------------------------------------------*/
@@ -22,7 +41,7 @@
 .sect {
     align-items: flex-start;
     flex-direction: row;
-    gap: 5px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
@@ -51,6 +70,9 @@
     border-radius: 10px;
     margin: 5px;
     bottom: 0;
+    right: 0;
+    font-size: 12px;
+    font-weight: 500;
     background-color: rgba(4, 4, 4, 0.371);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -91,16 +113,20 @@
 
 }
 
-.sect>.picu>.usext>img {
-    width: 30px;
+.sect>.picu>.usext>.imgDiv {
+    overflow: hidden;
+    width: 35px;
+    min-width: 30px;
     aspect-ratio: 1/1;
     border-radius: 50%;
 
 }
 
 .sect>.infou {
-    width: calc(100% - 610px);
-    min-width: 300px;
+    align-items: flex-start;
+    gap: 5px;
+    flex-direction: column;
+    width: calc(100% - 570px);
     max-width: 560px;
 
 }
@@ -113,30 +139,140 @@
 .sect>.infou>.decx {
     color: rgb(86, 86, 86);
     white-space: pre-wrap;
+    max-height: 200px;
+    overflow: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    overflow-wrap: break-word;
 }
 
 .sect>.infou>.decx>i {
     font-size: 12px;
     font-weight: 500;
-    color: rgb(0, 128, 255);
+    color: rgb(196, 196, 196);
     display: block;
     text-align: right;
+}
+
+.sect>.infou>.attachBox {
+    flex-direction: row;
+    gap: 5px;
+    justify-content: flex-start;
 
 }
 
+.sect>.infou>.pppuuu {
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(32, 32, 32);
+}
+
+.sect>.infou>.pppuuu>span {
+    color: rgb(128, 128, 128);
+}
+
+.sect>.infou>.extrabox {
+    flex-direction: column;
+    flex-direction: row;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.sect>.infou>.extrabox>.clLoc,
+.sect>.infou>.extrabox>.timup {
+    display: inline-block;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.sect>.infou>.extrabox>.opn {
+    color: rgb(253, 254, 253);
+    background-color: rgb(0, 212, 7);
+}
+
+.sect>.infou>.extrabox>.cls {
+    color: rgb(86, 86, 86);
+    background-color: rgba(128, 128, 128, 0.107);
+}
+
+.sect>.infou>.extrabox>.clLoc {
+    display: inline-flex;
+    border: 2px solid rgba(128, 128, 128, 0.297);
+    padding: 5px 10px;
+    gap: 5px;
+    color: rgb(55, 56, 55);
+    background-color: rgba(128, 128, 128, 0.095);
+}
+
+.sect>.infou>.extrabox>.clLoc>svg {
+    width: 20px;
+    aspect-ratio: 1/1;
+}
+
 .sect2 {
-    background-color: green;
+    padding: 10px 0;
     max-width: 560px;
     flex-direction: row;
     justify-content: space-between;
     align-self: flex-start;
-    margin-left: 22px;
+}
+
+.sect2>.prtx {
+    flex-direction: row;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 30px;
+    padding: 8px 13px;
+}
+
+.sect2>.vvix {
+    border: 2px solid rgb(254, 220, 0);
+    background-color: rgba(254, 220, 0, 0.085);
+    color: rgb(197, 171, 0);
+}
+
+.sect2>.llix {
+    border-radius: 15px;
+    border: 2px solid rgba(254, 0, 0, 0.195);
+    background-color: rgba(254, 0, 0, 0.085);
+    color: rgb(197, 0, 0);
+}
+
+.sect2>.llix2 {
+    border-radius: 15px;
+    border: 2px solid rgba(42, 42, 42, 0.111);
+    background-color: rgba(35, 35, 35, 0.085);
+    color: rgb(85, 85, 85);
+}
+
+.sect2>.prtx>svg {
+    width: 18px;
+    aspect-ratio: 1/1;
+    flex-direction: row;
+}
+
+.sect2>.llix>svg {
+    fill: rgb(255, 3, 3);
+}
+
+.sect2>.llix2>svg {
+    fill: rgb(92, 92, 92);
+}
+
+.sect2>.vvix>svg {
+    fill: rgb(197, 171, 0);
 }
 
 
 
+
 @media (max-width:1200px) {
-    
+
 
     .sect>.infou {
         width: calc(100%);
@@ -147,5 +283,146 @@
         margin-left: 0;
         align-self: center;
     }
+
+}
+
+/* ---------------- skelton -------------------------- */
+
+.capsuleSkeleton {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    gap: 5px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.sk {
+    position: relative;
+    overflow: hidden;
+    background: #ecf1ff;
+}
+
+.sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(249, 251, 255, 0.65),
+            transparent);
+    animation: skeletonLoading 1.4s infinite;
+}
+
+.capsuleSkeletonImage {
+    position: relative;
+    height: 270px;
+    border-radius: 14px;
+    background: #e9eeff;
+    overflow: hidden;
+}
+
+.skeletonProfile {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 320px;
+    height: 50px;
+    border-radius: 12px;
+    background: #e0e8ff;
+}
+
+.skeletonTime {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 110px;
+    height: 30px;
+    border-radius: 20px;
+    background: #e0e8ff;
+}
+
+/* .capsuleSkeletonContent {
+} */
+
+.skeletonTitle {
+    width: 78%;
+    height: 30px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.skeletonLine {
+    width: 96%;
+    height: 18px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+}
+
+.skeletonLine.short {
+    width: 65%;
+}
+
+.skeletonContain {
+    width: 220px;
+    height: 20px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+.skeletonButtons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.skeletonButton {
+    width: 185px;
+    height: 34px;
+    border-radius: 12px;
+}
+
+.skeletonButton.map {
+    width: 160px;
+}
+
+.skeletonBottom {
+    padding: 5px 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.skeletonLike {
+    width: 108px;
+    height: 38px;
+    border-radius: 18px;
+}
+
+.skeletonViews {
+    width: 115px;
+    height: 38px;
+    border-radius: 24px;
+}
+
+@keyframes skeletonLoading {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .capsuleSkeleton {
+        grid-template-columns: 1fr;
+        min-height: 640px;
+    }
+
 
 }

@@ -54,8 +54,8 @@ function timeAgo(date) {
     const days = Math.floor(hours / 24);
 
     if (seconds < 60) return "Just now";
-    if (minutes < 60) return `${minutes} min ago`;
-    if (hours < 24) return `${hours} hr ago`;
+    if (minutes < 60) return `${minutes} minuts ago`;
+    if (hours < 24) return `${hours} hours ago`;
     if (days === 1) return "Yesterday";
     if (days < 7) return `${days} days ago`;
 
@@ -91,10 +91,52 @@ function checkTime(date) {
     return 0;
 }
 
+//--------------------- TimeRemains in days month 
+function tymRemain(openDate) {
+    const target = new Date(openDate).getTime();
+    const now = Date.now();
 
-export { getRemainingTime, getDate,timeAgo, checkTime  };
+    const diff = target - now;
+
+    if (diff <= 0) {
+        return false;
+    }
+
+    const minute = 60 * 1000;
+    const hour = 60 * minute;
+    const day = 24 * hour;
+    const month = 30 * day;
+    const year = 365 * day;
+
+    if (diff >= year) {
+        const value = Math.floor(diff / year);
+        return `${value} ${value === 1 ? "year" : "years"}`;
+    }
+
+    if (diff >= month) {
+        const value = Math.floor(diff / month);
+        return `${value} ${value === 1 ? "month" : "months"}`;
+    }
+
+    if (diff >= day) {
+        const value = Math.floor(diff / day);
+        return `${value} ${value === 1 ? "day" : "days"}`;
+    }
+
+    if (diff >= hour) {
+        const value = Math.floor(diff / hour);
+        return `${value} ${value === 1 ? "hour" : "hours"}`;
+    }
+
+    const value = Math.floor(diff / minute);
+    return `${value} ${value === 1 ? "minute" : "minutes"}`;
+}
+
+
+export { getRemainingTime, getDate,timeAgo, checkTime, tymRemain  };
 
 // TIME REMAINING IN hOURS AND MINUTS
 // TIME IN FORMATE [ 12th JAN 2026 ] 
 // 2 days ago
 // WITHIN 24hr, 12hr  OR NOT 
+// TimeRemains in days month

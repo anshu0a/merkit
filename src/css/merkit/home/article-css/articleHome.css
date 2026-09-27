@@ -9,6 +9,7 @@
     flex-direction: column;
     gap: 10px;
     overflow: hidden;
+    max-width: 1000px;
 
 }
 
@@ -17,13 +18,13 @@
     position: relative;
     width: 100%;
     min-height: 360px;
-    padding: 25px 25px 25px 55px;
+    padding:10px 40px;
     box-sizing: border-box;
 }
 
 .memory-skeleton-line {
     position: absolute;
-    left: 42px;
+    left: 20px;
     top: 70px;
     bottom: 0;
     border-left: 2px dashed #eee;

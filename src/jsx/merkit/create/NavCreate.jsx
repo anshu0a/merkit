@@ -11,7 +11,7 @@ export default function NavCreate() {
             <div className="navDiv isFlex wd">
                 <NavDiv name="Article" />
                 <NavDiv name="Capsule" />
-                <NavDiv name="Prediction" />
+                {/* <NavDiv name="Prediction" /> */}
             </div>
             <Outlet />
 

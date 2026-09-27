@@ -1,3 +1,28 @@
-.mainProfile{
-    background-color: aqua;
+.mainProfile {
+    min-height: 100vh;
+    padding-top: 50px;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    justify-content: flex-start;
+    background: radial-gradient(circle at 20% 50%, rgba(255, 0, 200, 0.12), transparent 35%), #fffaff;
+}
+
+.mainProfilem {
+    background: radial-gradient(circle at 20% 50%, rgba(0, 170, 255, 0.12), transparent 35%), #fafdff;
+}
+
+.mainProfile::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 0, 162, 0.15);
+    left: -300px;
+    top: 20%;
+}
+
+.mainProfilem::before {
+    border: 1px solid rgba(0, 132, 255, 0.15);
 }

@@ -1,0 +1,96 @@
+.mainProfile>.aboutt {
+    max-width: 1200px;
+    gap: 10px;
+    align-items: flex-start;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.mainProfile>.aboutt>.prt {
+    max-width: 450px;
+    aspect-ratio: 1.6/1;
+    position: relative;
+    flex-direction: column;
+    flex-direction: column;
+    justify-content: flex-end;
+
+}
+
+.mainProfile>.aboutt>.prt>.bck {
+    z-index: 0;
+    position: absolute;
+    top: -30%;
+
+}
+
+.mainProfile>.aboutt>.prt>.fnt {
+    border: 3px dashed #ff63ff;
+    padding: 3px;
+    width: 30%;
+    aspect-ratio: 1/1;
+    z-index: 1;
+    border-radius: 50%;
+}
+
+.mainProfilem>.aboutt>.prt>.fnt {
+    border: 3px dashed #63beff;
+}
+
+/* ------------------------------------------ prt 2 ------------------------------ */
+.mainProfile>.aboutt>.prt2 {
+    padding: 20px 10px;
+    width: calc(100% - 480px);
+    /* position: relative; */
+    flex-direction: column;
+    align-items: flex-start;
+    color: rgb(41, 41, 41);
+
+}
+
+.mainProfile>.aboutt>.prt2>p{
+    font-size: 14px;
+    font-weight: 500;
+    color:rgb(105, 105, 105);
+}
+
+.mainProfile>.aboutt>.prt2>.nmDiv {
+    padding-bottom: 10px;
+    display: inline-block
+}
+
+.mainProfile>.aboutt>.prt2>.nmDiv>.hi {
+    line-height: 30px;
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: 30px;
+}
+
+.mainProfile>.aboutt>.prt2>.nmDiv>.hi>span {
+    color: rgb(255, 49, 245)
+}
+
+
+.mainProfile>.aboutt>.prt2>.nmDiv>.usnm {
+    line-height: 20px;
+    text-align: end;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgb(255, 49, 245)
+}
+
+.mainProfilem>.aboutt>.prt2>.nmDiv>.hi>span,
+.mainProfilem>.aboutt>.prt2>.nmDiv>.usnm {
+    color: rgb(49, 152, 255)
+}
+
+
+
+
+/* -------------------------------- mobile ---------------------------------- */
+@media (max-width: 1200px) {
+    .mainProfile>.aboutt>.prt2 {
+        width: 100%;
+    }
+
+}

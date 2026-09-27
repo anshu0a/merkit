@@ -1,8 +1,111 @@
+import { useState, useRef } from "react"
 import "../../../../css/merkit/explore-css/mainFinder.css"
-export default function MainFinder(){
+
+import api from "../../../../help/api"
+const SERVER = import.meta.env.VITE_BACKEND_SERVER;
+
+import LoadingBtn from "../../../../help/register/LoadingBtn"
+import Alert from "../../../../help/Alert";
+import ProfilePic from "../../../../help/capsule/ProfilePic";
+
+export default function MainFinder() {
+    const [data, setData] = useState({
+        search: "",
+        result: [],
+        loading: false,
+        typ: "",
+        msg: "",
+        old: "",
+        imgErr: false
+    })
+
+    const timer = useRef(null)
+
+    const typing = (e) => {
+        const value = e.target.value;
+
+        setData((pre) => ({ ...pre, search: value }));
+
+        clearTimeout(timer.current);
+
+        timer.current = setTimeout(() => {
+            if (value.trim() == "") {
+                setData((pre) => ({ ...pre, result: [], old: "" }));
+            }
+            else if (value.trim() !== "" && data.old !== value) {
+                getSearch(value);
+            }
+        }, 1000);
+    };
+
+    async function getSearch(value) {
+        try {
+            setData((pre) => ({ ...pre, loading: true, msg: "" }));
+            const res = await api.get(`${SERVER}/users/search?regx=${encodeURIComponent(value)}`);
+            setData((pre) => ({ ...pre, result: res.data, old: value }));
+
+        } catch (e) {
+            console.log("Error search: ", e);
+
+            setData((pre) => ({
+                ...pre,
+                msg: e.message || "Server Side Error",
+                typ: "er"
+            }));
+
+        } finally {
+            setData((pre) => ({
+                ...pre,
+                loading: false
+            }));
+        }
+    }
+
+
     return (
-        <div className="mainFinder">
-            mainFinderd
+        <div className="mainFinder wd isFlex">
+            <img src="/svg/search/back.svg" alt="back" className="backu" />
+            <div className="mainSearch wd isFlex">
+                <input onChange={typing} value={data.search} className="inpx" type="text" placeholder="Search Username . . ." />
+                {
+                    data.search !== "" &&
+                    <svg onClick={() => setData((pre) => ({ ...pre, search: "", result:[], old:"" }))} className="clk cuty" viewBox="0 -0.5 25 25">
+                        <path d="M5.5 12.0002C5.50024 8.66068 7.85944 5.78639 11.1348 5.1351C14.4102 4.48382 17.6895 6.23693 18.9673 9.32231C20.2451 12.4077 19.1655 15.966 16.3887 17.8212C13.6119 19.6764 9.91127 19.3117 7.55 16.9502C6.23728 15.6373 5.49987 13.8568 5.5 12.0002Z" />
+                        <path fill="white" d="M9.34477 14.0937C9.05182 14.3866 9.05173 14.8614 9.34457 15.1544C9.63741 15.4473 10.1123 15.4474 10.4052 15.1546L9.34477 14.0937ZM13.0302 12.5306C13.3232 12.2377 13.3233 11.7629 13.0304 11.4699C12.7376 11.177 12.2627 11.1769 11.9698 11.4697L13.0302 12.5306ZM11.9695 11.47C11.6767 11.763 11.6769 12.2379 11.9699 12.5307C12.2629 12.8235 12.7378 12.8233 13.0305 12.5303L11.9695 11.47ZM15.6545 9.90427C15.9473 9.61127 15.9471 9.1364 15.6541 8.84361C15.3611 8.55083 14.8862 8.55101 14.5935 8.84402L15.6545 9.90427ZM13.0302 11.4697C12.7373 11.1769 12.2624 11.177 11.9696 11.4699C11.6767 11.7629 11.6768 12.2377 11.9698 12.5306L13.0302 11.4697ZM14.5948 15.1546C14.8877 15.4474 15.3626 15.4473 15.6554 15.1544C15.9483 14.8614 15.9482 14.3866 15.6552 14.0937L14.5948 15.1546ZM11.9696 12.5304C12.2624 12.8233 12.7373 12.8234 13.0302 12.5306C13.3232 12.2377 13.3233 11.7629 13.0304 11.4699L11.9696 12.5304ZM10.4054 8.84392C10.1126 8.55097 9.63772 8.55088 9.34477 8.84371C9.05182 9.13655 9.05173 9.61143 9.34457 9.90437L10.4054 8.84392ZM10.4052 15.1546L13.0302 12.5306L11.9698 11.4697L9.34477 14.0937L10.4052 15.1546ZM13.0305 12.5303L15.6545 9.90427L14.5935 8.84402L11.9695 11.47L13.0305 12.5303ZM11.9698 12.5306L14.5948 15.1546L15.6552 14.0937L13.0302 11.4697L11.9698 12.5306ZM13.0304 11.4699L10.4054 8.84392L9.34457 9.90437L11.9696 12.5304L13.0304 11.4699Z" />
+                    </svg>
+                }
+                {
+                    data.loading ?
+                        <LoadingBtn loadTyp="9" />
+                        :
+                        <svg onClick={() => getSearch(data.search)} className="schut clk" viewBox="0 -0.5 25 25" fill="none">
+                            <path strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" d="M5.5 11.1455C5.49956 8.21437 7.56975 5.69108 10.4445 5.11883C13.3193 4.54659 16.198 6.08477 17.32 8.79267C18.4421 11.5006 17.495 14.624 15.058 16.2528C12.621 17.8815 9.37287 17.562 7.3 15.4895C6.14763 14.3376 5.50014 12.775 5.5 11.1455Z" />
+                            <path d="M15.989 15.4905L19.5 19.0015" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"></path>
+                        </svg>
+                }
+            </div>
+            <div className="userLog isFlex wd">
+                {
+                    data.result.map((oneData) =>
+                        <div key={oneData[0]} className="oneUser clk isFlex wd">
+                            <div className="prt1 isFlex">
+                                <div className="imgDiv">
+                                    <ProfilePic name={oneData[0]} url={oneData[2]} />
+                                </div>
+                                <div className="nameDiv isFlex">
+                                    <p className="wd flow usnm">{oneData[0]}</p>
+                                    <p className="wd flow nm">{oneData[1]}</p>
+                                </div>
+                            </div>
+                            <div className="prt2 isFlex clk">
+                                {/* X */}
+                            </div>
+                        </div>
+                    )
+                }
+
+            </div>
+            <Alert msg={data.msg} setMsg={setData} typ={data.typ} />
         </div>
     )
 }

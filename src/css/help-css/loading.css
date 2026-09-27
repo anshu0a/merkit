@@ -1,9 +1,11 @@
 .loading{
-    background:radial-gradient(100px, rgba(7, 7, 7, 0.135), rgba(255, 255, 255, 0.301));
-    position: absolute;
-    width: 100%;
+    background:radial-gradient(100px, rgba(7, 7, 7, 0.165), rgba(255, 255, 255, 0.301));
+    position: fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    right:0;
     z-index: 95;
-    height: 100vh;
     flex-direction: column;
 }
 .loading > svg {

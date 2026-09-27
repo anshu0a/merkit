@@ -21,11 +21,14 @@ import Home from "../jsx/merkit/home/MainHome";
 import ArticleHome from "../jsx/merkit/home/article/ArticleHome";
 import Tranding from "../jsx/merkit/home/tranding/mainTreanding";
 import MainCapsule from "../jsx/merkit/home/capsule/MainCapsule";
-import MainWorks from "../jsx/merkit/works/MainWork";
 import PostList from "../jsx/merkit/home/post/PostList"
 // ---------create
 import Bot from "../jsx/merkit/chat/Chat"
 import Start from "./Start";
+//-----------works
+import MainWorks from "../jsx/merkit/works/MainWork";
+//----------more
+import MainMore from "../jsx/merkit/more/MainMore";
 
 function Ok() {
   return (<>
@@ -42,15 +45,13 @@ function Ok() {
 function Junction() {
   return (
     <Routes>
-      <Route path="/" element={<Start/> } />
+      <Route path="/" element={<Start />} />
       <Route path="/login" element={<Login />} />
       <Route path="/forgot" element={<Forgot />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/profile" element={<Profile />} />
 
       <Route path="/merkit" element={<Merkit />}>
-      <Route path="works" element={<MainWorks />} />
-        <Route path="bot/:chatid" element={<Bot />} />
+        <Route index element={<ArticleHome />} />
 
         <Route path="home" element={<Home />}>
           <Route index element={<ArticleHome />} />
@@ -67,12 +68,18 @@ function Junction() {
           <Route path="*" element={<NotFound />} />
         </Route>
 
+        <Route path="bot/:chatid" element={<Bot />} />
+
         <Route path="explore" element={<Explore />}>
           <Route index element={<Finder />} />
           <Route path="timeline" element={<Calendar />} />
           <Route path="map" element={<Map />} />
           <Route path="*" element={<NotFound />} />
         </Route>
+
+        <Route path="works" element={<MainWorks />} />
+        <Route path="more" element={<MainMore />} />
+        <Route path="profile/:username" element={<Profile />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>

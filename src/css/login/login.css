@@ -6,12 +6,16 @@
 }
 
 .login>.error {
+    text-align: center;
     user-select: none;
     font-size: 14px;
     font-weight: 500;
     color: rgb(255, 219, 219);
     padding: 5px 10px;
     border-radius: 10px;
+    text-overflow: clip;
+    overflow-wrap: break-word;
+    word-break: break-word;
 
     animation: errorShake 2s ease-in-out infinite;
 }
@@ -85,9 +89,10 @@
     font-weight: 600;
     color: rgb(144, 190, 255);
 }
-.login>.prt1>.extra>.opt1{
+
+.login>.prt1>.extra>.opt1 {
     color: white;
-} 
+}
 
 .login>.prt1>.inpdiv>.inp {
     color: rgb(255, 255, 255);

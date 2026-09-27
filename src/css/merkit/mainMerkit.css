@@ -5,9 +5,10 @@
     position: relative;
 }
 
+
 /* ---------------------------------- part 1 -------------------------- */
 .mainMerkit>.prt {
-    z-index: 2;
+    z-index: 3;
     background-color: rgb(255, 255, 255);
     border-right: 1px solid rgb(236, 236, 236);
     transition: .2s ease;
@@ -18,6 +19,8 @@
     padding: 10px;
 
 }
+
+
 
 /* .mainMerkit>.prt::-webkit-scrollbar{
     display: none;

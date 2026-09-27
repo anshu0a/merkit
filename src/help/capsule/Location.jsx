@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 export default function Location({ setLoc, loc }) {
 
-    const [alert, setAlert] = useState({ msg: "", typ: "", locationName: "" });
+    const [alert, setAlert] = useState({ msg: "", typ: ""});
 
     useEffect(() => {
         getLocation();
@@ -17,7 +17,8 @@ export default function Location({ setLoc, loc }) {
             const res = await axios.get(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`);
             // console.log(res.data.address)
             const locx = res.data.address.county + ", " + res.data.address.city + ", " + res.data.address.country
-            setAlert((pre) => ({ ...pre, locationName: locx || "Location not found" }));
+            setLoc((pre) => ({ ...pre, location: locx || "Location not found" }));
+            
 
         } catch (error) {
             console.log(error);
@@ -53,7 +54,7 @@ export default function Location({ setLoc, loc }) {
     return (
         <>
             <div onClick={getLocation} className="getcurrLocation isFlex clk"  >
-                📍&nbsp;<p>  {alert.locationName} </p>&nbsp;<i> (click to get current Location) </i>
+                📍&nbsp;<p>  {loc.location} </p>&nbsp;<i> (click to get current Location) </i>
             </div>
             <Alert msg={alert.msg} typ={alert.typ} setMsg={setAlert} />
         </>

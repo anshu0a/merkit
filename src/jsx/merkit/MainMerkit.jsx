@@ -1,13 +1,15 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import "../../css/merkit/mainMerkit.css";
 
 import OneTab from "./home/index/OneTab";
 import Index from "./home/index/Index";
+import Notification from "./Notification";
 
 
 export default function MainMerkit() {
+  const [noti, setNoti] = useState({ open: false })
   const navigate = useNavigate();
 
   const path = window.location.pathname;
@@ -18,8 +20,14 @@ export default function MainMerkit() {
     else resize.current.style.left = "-100%";
   }
 
+   const close = function() {
+        setNoti((pre) => ({ ...pre, open: false }))
+    }
+
+
   return (
     <div className="mainMerkit isFlex">
+      {noti.open && <Notification close={close} />}
       <div ref={resize} className="prt isFlex wd">
         <div className="iconBox isFlex wd">
           <svg onClick={() => growSink(true)} className="reSize clk" viewBox="0 -0.5 25 25"   >
@@ -30,8 +38,8 @@ export default function MainMerkit() {
           <img className="iconx icon2" src="/svg/logo3.svg" />
 
         </div>
-        <Index fun={growSink} />
-        <OneTab name="Login" fn1={growSink} fn2={ ()=>navigate("/login") } />
+        <Index setNoti={setNoti} fun={growSink} />
+        <OneTab name="Login" fn1={growSink} fn2={() => navigate("/login")} />
       </div>
 
       <div className="prt2 wd">

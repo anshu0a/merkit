@@ -1,10 +1,16 @@
 import "../../../../css/merkit/explore-css/mainMap.css";
 import { useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
+
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import mapStyle from "./mapStyle.json";
 
 export default function MainMap() {
+  const [searchParams] = useSearchParams();
+  const lo = searchParams.get("lo");
+  const la = searchParams.get("la");
+  
   const mapContainer = useRef(null);
   const mapRef = useRef(null);
   const locationMarkerRef = useRef(null);
@@ -68,6 +74,13 @@ export default function MainMap() {
     }
 
     function getDeviceLocation() {
+
+      if (lo && la) {
+        showUserLocation(Number(lo), Number(la));
+        console.log("URL LOCATION:", lo, la);
+        return;
+      }
+
       if (!navigator.geolocation) {
         alert("Location is not supported by your browser.");
         return;
@@ -84,9 +97,7 @@ export default function MainMap() {
         },
         (error) => {
           if (error.code === 1) {
-            alert(
-              "Location is turned off or permission is denied.\nPlease turn on Location and allow location access for Merkit."
-            );
+            return;
           }
 
           if (error.code === 2) {

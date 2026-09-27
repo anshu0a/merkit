@@ -1,0 +1,72 @@
+/* ------------ notification ----------------- */
+.mainMerkit>.notifyxx {
+    border-right: 1px solid rgb(207, 207, 207);
+    position: absolute;
+    flex-direction: column;
+    justify-content: flex-start;
+    top: 0;
+    z-index: 3;
+    height: 100%;
+    left: 230px;
+    width: 100%;
+    max-width: 400px;
+    background-color: rgb(239, 239, 239);
+    animation: slideIn 0.3s ease-out forwards;
+    padding: 10px 20px;
+    gap: 10px;
+
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.mainMerkit>.notifyxx>.topnot {
+    padding: 10px 0;
+    color: rgb(211, 211, 211);
+    justify-content: space-between;
+    flex-direction: row;
+}
+
+.mainMerkit>.notifyxx>.topnot>svg {
+    width: 30px;
+    aspect-ratio: 1/1;
+    background-color: rgb(255, 242, 242);
+    fill: rgb(136, 64, 64);
+    border-radius: 50%;
+}
+
+.mainMerkit>.notifyxx>.topnot>svg:hover {
+    background-color: rgb(255, 255, 255);
+    fill: rgb(255, 0, 0);
+
+}
+
+.mainMerkit>.notifyxx>.cntnr {
+    padding: 15px;
+    background-color: rgb(254, 253, 253);
+    overflow: auto;
+    min-height: calc(100% - 75px);
+    border-radius: 20px;
+}
+
+/* ------------- [ mobile / tab ] ----------------------------- */
+
+
+@media (max-width:900px) {
+    .mainMerkit>.notifyxx {
+        left: 80px;
+    }
+}
+
+@media (max-width:600px) {
+    .mainMerkit>.notifyxx {
+        left: 00px;
+    }
+}

@@ -1,3 +1,157 @@
-.mainFinder{
-    background-color: rgb(158, 225, 225);
+.mainFinder {
+    position: relative;
+    padding: 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.mainFinder>.backu {
+    position: absolute;
+    z-index: -1;
+    top: 150px;
+    max-width: 400px;
+    width: 80%;
+    opacity: .5;
+}
+
+.mainFinder>.mainSearch {
+    max-width: 800px;
+    height: 58px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(120, 170, 255, 0.25);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 8px 30px rgba(30, 100, 200, 0.08),
+        0 0 0 5px rgba(80, 150, 255, 0.03);
+    transition: .3s ease;
+}
+
+.mainFinder>.mainSearch:focus-within {
+    border-color: rgba(0, 128, 255, .45);
+    box-shadow:
+        0 10px 35px rgba(0, 128, 255, .12),
+        0 0 0 5px rgba(0, 128, 255, .06);
+    transform: translateY(-1px);
+}
+
+.mainFinder>.mainSearch>.inpx {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 18px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #20242b;
+    font-size: 16px;
+    letter-spacing: .4px;
+}
+
+.mainFinder>.mainSearch>.inpx::placeholder {
+    color: #a5abb5;
+    transition: .2s ease;
+}
+
+.mainFinder>.mainSearch:focus-within>.inpx::placeholder {
+    color: #c4c9d1;
+}
+
+.mainFinder>.mainSearch>svg {
+    flex-shrink: 0;
+}
+
+.mainFinder>.mainSearch>.cuty {
+    width: 34px;
+    height: 34px;
+    padding: 3px;
+    margin-right: 4px;
+    border-radius: 50%;
+    fill: #aeb5bf;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.mainFinder>.mainSearch>.cuty:hover {
+    fill: #555d68;
+    background: #f1f4f8;
+    transform: rotate(90deg);
+}
+
+.mainFinder>.mainSearch>.schut {
+    width: 43px;
+    aspect-ratio: 1/1;
+    padding: 8px;
+    border-radius: 50%;
+    margin: 2.5px;
+    cursor: pointer;
+    background: #f1f6ff;
+    transition: .25s ease;
+}
+
+.mainFinder>.mainSearch>.schut>path {
+    stroke: #65a5ff;
+    transition: .25s ease;
+}
+
+.mainFinder>.mainSearch>.schut:hover {
+    background: #e4efff;
+    transform: scale(1.04);
+}
+
+.mainFinder>.mainSearch>.schut:hover>path {
+    stroke: #087cff;
+}
+
+/* ------------------- profile ------------------------- */
+.mainFinder>.userLog {
+    max-width: 800px;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mainFinder>.userLog>.oneUser {
+    padding: 8px 10px;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2px;
+    border-radius: 5px;
+}
+
+.mainFinder>.userLog>.oneUser:hover {
+    background-color: rgb(217, 244, 255);
+}
+
+.mainFinder>.userLog>.oneUser>.prt1 {
+    flex-direction: row;
+    width: calc(100% - 32px);
+    gap: 5px;
+}
+
+.mainFinder>.userLog>.oneUser>.prt1>.imgDiv {
+    width: 45px;
+    aspect-ratio: 1/1;
+}
+
+.mainFinder>.userLog>.oneUser>.prt1>.nameDiv {
+    line-height: 16px;
+    width: calc(100% - 50px);
+    flex-direction: column;
+}
+
+.mainFinder>.userLog>.oneUser>.prt1>.nameDiv>.nm {
+    font-size: 13px;
+    font-weight: 500;
+    color: grey;
+
+}
+
+.mainFinder>.userLog>.oneUser>.prt2 {
+    width: 35px;
+    aspect-ratio: 1/1;
+    /* background-color: #087cff; */
 }

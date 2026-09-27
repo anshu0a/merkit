@@ -14,7 +14,7 @@ export default function Alert({ msg, typ, setMsg }) {
 
     return (
         <>
-            {msg != "" && <div className={`alertu ${typ}x`}>  {msg} </div>}
+            {msg != "" && <div className={`flow alertu ${typ}x`}>  {msg} </div>}
         </>
     );
 }
