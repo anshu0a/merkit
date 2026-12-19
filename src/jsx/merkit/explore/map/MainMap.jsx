@@ -1,16 +1,21 @@
+
 import "../../../../css/merkit/explore-css/mainMap.css";
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import * as maplibregl from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
 import "maplibre-gl/dist/maplibre-gl.css";
 import mapStyle from "./mapStyle.json";
+
+maplibregl.setWorkerUrl(workerUrl);
 
 export default function MainMap() {
   const [searchParams] = useSearchParams();
   const lo = searchParams.get("lo");
   const la = searchParams.get("la");
-  
+
   const mapContainer = useRef(null);
   const mapRef = useRef(null);
   const locationMarkerRef = useRef(null);
@@ -74,10 +79,22 @@ export default function MainMap() {
     }
 
     function getDeviceLocation() {
-
       if (lo && la) {
-        showUserLocation(Number(lo), Number(la));
-        console.log("URL LOCATION:", lo, la);
+        const longitude = Number(lo);
+        const latitude = Number(la);
+
+        if (
+          Number.isFinite(longitude) &&
+          Number.isFinite(latitude) &&
+          longitude >= -180 &&
+          longitude <= 180 &&
+          latitude >= -90 &&
+          latitude <= 90
+        ) {
+          showUserLocation(longitude, latitude);
+          console.log("URL LOCATION:", lo, la);
+        }
+
         return;
       }
 
@@ -96,9 +113,7 @@ export default function MainMap() {
           showUserLocation(longitude, latitude);
         },
         (error) => {
-          if (error.code === 1) {
-            return;
-          }
+          if (error.code === 1) return;
 
           if (error.code === 2) {
             alert(
@@ -320,49 +335,16 @@ export default function MainMap() {
     </filter>
   </defs>
 
-  <rect
-    x="4"
-    y="4"
-    width="72"
-    height="72"
-    rx="12"
-    fill="url(#g1)"
-    stroke="#FFFFFF"
-    stroke-width="1.5"
-    filter="url(#s1)"
-  />
+  <rect x="4" y="4" width="72" height="72" rx="12"
+    fill="url(#g1)" stroke="#FFFFFF" stroke-width="1.5" filter="url(#s1)"/>
 
-  <rect
-    x="14"
-    y="14"
-    width="52"
-    height="30"
-    rx="7"
-    fill="#FFFBEB"
-  />
+  <rect x="14" y="14" width="52" height="30" rx="7" fill="#FFFBEB"/>
 
-  <path
-    d="M40 20l3.5 7.2 8 .7-6 5.2 1.8 7.8-7.3-4-7.3 4 1.8-7.8-6-5.2 8-.7z"
-    fill="#F59E0B"
-  />
+  <path d="M40 20l3.5 7.2 8 .7-6 5.2 1.8 7.8-7.3-4-7.3 4 1.8-7.8-6-5.2 8-.7z"
+    fill="#F59E0B"/>
 
-  <rect
-    x="16"
-    y="51"
-    width="48"
-    height="5"
-    rx="2.5"
-    fill="#F59E0B"
-  />
-
-  <rect
-    x="25"
-    y="62"
-    width="30"
-    height="4"
-    rx="2"
-    fill="#D6A94A"
-  />
+  <rect x="16" y="51" width="48" height="5" rx="2.5" fill="#F59E0B"/>
+  <rect x="25" y="62" width="30" height="4" rx="2" fill="#D6A94A"/>
 </svg>`;
 
       const glassMemoryImage = new Image();
@@ -388,7 +370,6 @@ export default function MainMap() {
             }
           });
         }
-
 
         if (!map.getLayer("memory-cluster")) {
           map.addLayer({
@@ -454,13 +435,14 @@ export default function MainMap() {
           if (!features.length) return;
 
           const clusterId = features[0].properties.cluster_id;
-
           const source = map.getSource("memory-capsules");
 
           if (!source) return;
 
           try {
             const zoom = await source.getClusterExpansionZoom(clusterId);
+
+            if (destroyed) return;
 
             map.easeTo({
               center: features[0].geometry.coordinates,
@@ -536,7 +518,6 @@ export default function MainMap() {
       }
 
       map.remove();
-
       mapRef.current = null;
     };
   }, []);
